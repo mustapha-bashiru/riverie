@@ -1,0 +1,36 @@
+.evidence-request {
+  margin-top: 24px;
+  padding: 24px;
+  border: 1px solid #35504e;
+  background: #0c191c;
+  border-radius: 12px;
+}
+
+.evidence-request h2 { font-size: 20px; line-height: 1.4; margin: 8px 0; }
+.evidence-request > p { color: #94a2b0; font-size: 13px; line-height: 1.6; }
+.evidence-fields { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 20px; }
+.evidence-fields label { display: flex; flex-direction: column; gap: 7px; color: #aab4c2; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .8px; }
+.evidence-fields input { border: 1px solid #2d3b46; background: #091116; color: #e5ecf3; border-radius: 8px; padding: 12px; outline: none; text-transform: none; }
+.evidence-fields input:focus { border-color: var(--green); }
+.request-actions { display: flex; align-items: center; gap: 18px; margin-top: 20px; }
+.text-button { border: 0; background: none; color: #9ecfc5; font-weight: 700; }
+.section-heading { display: flex; align-items: center; justify-content: space-between; }
+.section-heading > strong { font: 800 30px 'Manrope'; color: var(--green); }
+.matrix { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 18px; }
+.matrix article { border: 1px solid var(--line); background: #0f151e; border-radius: 10px; padding: 16px; }
+.matrix article > div { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.matrix article b { font-size: 13px; }
+.matrix article em { font-style: normal; font-size: 8px; font-weight: 800; letter-spacing: .8px; color: var(--amber); }
+.matrix article em.matrix-verified,
+.matrix article em.matrix-consistent,
+.matrix article em.matrix-found,
+.matrix article em.matrix-high { color: var(--green); }
+.matrix article em.matrix-inconsistent,
+.matrix article em.matrix-contradicted { color: var(--red); }
+.matrix article p { color: #7f8b9d; font-size: 11px; line-height: 1.5; margin: 10px 0 0; }
+.matrix article small { display: block; color: #596577; font-size: 9px; margin-top: 8px; }
+
+@media (max-width: 560px) {
+  .evidence-fields, .matrix { grid-template-columns: 1fr; }
+  .request-actions { align-items: stretch; flex-direction: column; }
+}

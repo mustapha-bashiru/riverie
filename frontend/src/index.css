@@ -1,0 +1,50 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", sans-serif;
+  --font-display: "Manrope", sans-serif;
+  --color-canvas: #070b11;
+  --color-surface: #0d131d;
+  --color-raised: #121a25;
+  --color-line: #202b39;
+  --color-muted: #8b98aa;
+  --color-mint: #65e7c1;
+  --color-danger: #fb7185;
+  --color-warning: #f6bd60;
+}
+
+:root {
+  color: #edf3f8;
+  background: #070b11;
+  font-family: "DM Sans", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+html { background: #070b11; }
+body { margin: 0; min-width: 320px; min-height: 100vh; }
+button, textarea, select, input { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+::selection { background: rgba(101, 231, 193, .24); color: white; }
+
+@layer components {
+  .panel {
+    @apply rounded-2xl border border-line/90 bg-surface/95;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, .18);
+  }
+  .eyebrow {
+    @apply text-[10px] font-bold uppercase tracking-[0.18em] text-muted;
+  }
+  .button-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-mint px-5 py-3 text-sm font-bold text-[#062019] transition hover:bg-[#83efd0] disabled:opacity-50;
+  }
+  .button-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-raised px-4 py-2.5 text-sm font-semibold text-slate-200 transition hover:border-slate-500 hover:bg-slate-800;
+  }
+  .focus-ring {
+    @apply outline-none focus:border-mint/70 focus:ring-4 focus:ring-mint/10;
+  }
+}

@@ -1,0 +1,3 @@
+import { Check, Circle, LoaderCircle } from 'lucide-react'
+const stages = ['Extracting claims','Detecting risk signals','Searching employer domain','Verifying role and ATS status','Assessing evidence','Running adversarial review','Synthesizing result']
+export function AnalysisProgress({ active }: { active: number }) { return <div className="mt-5 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">{stages.map((stage,index)=><div key={stage} className={`flex items-center gap-2.5 rounded-xl border px-3 py-2.5 text-xs ${index<=active?'border-mint/25 bg-mint/6 text-slate-200':'border-line text-slate-600'}`}>{index<active?<Check size={14} className="text-mint"/>:index===active?<LoaderCircle size={14} className="animate-spin text-mint"/>:<Circle size={12}/>} {stage}</div>)}</div> }

@@ -1,0 +1,19 @@
+flowchart TD
+    A[Human input: job posting text] --> B[Node 1: normalize text and discover URLs, emails, domains\nAction: deterministic Python]
+    B --> C[Node 2: extract literal claims and quotes\nLLM: configured MODEL_NAME\nPrompt: claims extraction]
+    C --> D{Node 3: material evidence missing?\nAction: completeness policy}
+    D -- Yes --> E[Human input: add domain, recruiter contact, phone, or original URL]
+    E --> F{Continue with supplied evidence?}
+    F -- Add more evidence --> D
+    F -- Continue --> G[Node 4: investigate employer and domain\nAction: Brave Search API]
+    D -- No --> G
+    G --> H[Node 5: verify official role\nAction: bounded HTTP/HTML and ATS checks]
+    H --> I[Node 6: assess employer-role consistency\nAction: deterministic relationship policy]
+    I --> J[Node 7: classify scam signals\nLLM: configured MODEL_NAME\nPrompt: signal analysis]
+    J --> K[Node 8: calculate transparent risk\nAction: deterministic weighted scorer]
+    K --> L[Node 9: adversarial challenge\nLLM: configured MODEL_NAME\nPrompt: challenge assessment]
+    L --> M[Node 10: bounded final synthesis\nAction: local policy and structured outputs only]
+    M --> N{Human review gate\nAction: ambiguity, conflict, low evidence, or score change}
+    N -- Review required --> O[Human input: reviewer decision and notes]
+    N -- No review trigger --> P[Final risk assessment]
+    O --> P
