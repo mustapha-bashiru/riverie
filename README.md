@@ -145,5 +145,4 @@ the current Streamlit session; it does not claim a review occurred until a perso
 - Text-only assessment cannot verify employer identity, domain ownership, or facts outside the posting.
 - The current Gemini adapter uses the deprecated `google-generativeai` SDK and should migrate to `google-genai` after
   the hackathon-critical workflow is stabilized.
-- A stronger follow-up evaluation should use a licensed public dataset with documented provenance and a held-out set.#   r i v e r i e  
- 
+- A stronger follow-up evaluation should use a licensed public dataset with documented provenance and a held-out set.
